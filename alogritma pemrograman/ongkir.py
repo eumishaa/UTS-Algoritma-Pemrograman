@@ -1,4 +1,4 @@
-def hitung_ongkir(berat, anggota:)
+def hitung_ongkir(berat, anggota):
     if berat <1 or berat > 10:
         return "Data ditolak"
 
@@ -8,7 +8,7 @@ def hitung_ongkir(berat, anggota:)
         ongkir = 10000 + (berat - 2) * 3000
 
     if anggota == "anggota":
-        biaya_akhir = ongkir * 0.9  # Diskon 10% untuk anggota
+        biaya_akhir = int(ongkir * 0.9)  # Diskon 10% untuk anggota
     else:
         biaya_akhir = ongkir
 
@@ -22,7 +22,7 @@ jumlah_paket = 4
 
 for i in range(jumlah_paket):
     berat = int(input("Masukkan berat paket (kg): "))
-    anggota = input("Apakah pengirim anggota? (ya/tidak): ").strip().lower()
+    anggota = input("Apakah pengirim merupakan anggota? (Ya/Tidak): ").strip().lower()
 
     if anggota == "ya":
         anggota_status = "anggota"
@@ -32,12 +32,12 @@ for i in range(jumlah_paket):
     ongkir = hitung_ongkir(berat, anggota_status)
 
     if ongkir == "Data ditolak":
-        print("Paket ditolak karena berat tidak sesuai.")
+        print("Paket ditolak karena berat tidak sesuai dengan ketentuan.")
         ditolak += 1
     else:
-        print(f"Ongkir untuk paket ke-{i+1}: Rp {ongkir}")
+        print(f"Ongkir untuk paket ke-{i+1}: Rp {ongkir:,}".replace(",", "."))
         pendapatan += ongkir
 
-print(f"\nTotal pendapatan dari ongkir: Rp {pendapatan}")
+print(f"\nTotal pendapatan dari ongkir: Rp {pendapatan:,}".replace(",", "."))
 print(f"Jumlah paket yang ditolak: {ditolak}")
 print(f"Jumlah paket yang diterima: {jumlah_paket - ditolak}")
